@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "Harcama takibi",
+  "short_name": "Harcama",
+  "description": "Harcamalarını, kartlarını ve günlük limitini telefonunda tut.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c313b",
+  "theme_color": "#0c313b",
+  "categories": ["finance"],
+  "icons": [
+    {"src": "simge/simge-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "simge/simge-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "simge/maske-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Kartlar", "url": "./#kartlar", "icons": [{"src": "simge/simge-192.png", "sizes": "192x192"}]}
+  ]
+}

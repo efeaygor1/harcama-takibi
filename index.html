@@ -74,6 +74,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #later{margin-top:2px}
 #knext{margin-top:14px;min-height:1.5em}
 #budget button{border:1px solid var(--bandrule);background:none;border-radius:999px;min-height:46px;padding:0 20px;font-weight:600}
+#budget button{margin-top:16px;margin-right:8px}
 #budget button:hover{border-color:var(--cu)}
 .meter{display:flex;gap:2px;height:6px;background:var(--bandrule);border-radius:6px;overflow:hidden;margin:12px 0}
 .meter i{display:block;height:100%;background:var(--bandink)}
@@ -173,6 +174,7 @@ button.main:hover{background:var(--btnhov)}
 #planout{background:var(--field);border-radius:16px;padding:22px clamp(16px,2vw,24px)}
 #planout:empty{display:none}
 .big{font-family:var(--num);font-size:clamp(46px,12vw,66px);line-height:1;font-weight:400;letter-spacing:-.03em;overflow-wrap:anywhere;margin-top:12px}
+.ptot{margin-top:6px;font:400 32px/1.1 var(--num);letter-spacing:-.02em}
 .warn{border-top:2px solid var(--brick);margin-top:20px;padding-top:14px}
 .lines{margin-top:18px;border-top:1px solid var(--strong);font-size:15px}
 .lines li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--rule)}
@@ -223,9 +225,20 @@ button.main:hover{background:var(--btnhov)}
 .face.no::after{display:none}
 .face.no .chip{background:var(--rule)}.face.no .chip::before,.face.no .chip::after{border-color:var(--edge)}
 .kh{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:14px;max-width:400px}
+.lim{max-width:400px;margin-top:14px}
+.lim p{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 14px}
+.lim strong{font-size:18px;letter-spacing:-.01em;white-space:nowrap}
+.lim .soft{font-size:14px}
+.lm{height:6px;background:var(--rule);border-radius:6px;overflow:hidden;margin:8px 0}
+.lm i{display:block;height:100%;background:var(--strong);border-radius:6px}
+.lim.over .lm i{background:var(--brick)}.lim.over p:first-child{color:var(--brickink)}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:end}
-#cardform{border-top:1px solid var(--rule);padding-top:22px}
-#cardform h2{font-size:17px}
+#cardform,#accform{border-top:1px solid var(--rule);padding-top:22px}
+#cardform h2,#accform h2{font-size:17px}
+.col{display:grid;gap:inherit;align-content:start;min-width:0}
+#acctotal{font-size:clamp(38px,10vw,50px);margin:14px 0 6px}
+#accform,#accbtns{margin-top:18px}
+.goneacc{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 0}
 #l-list label{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:2px 14px;align-items:center;min-height:54px;padding:11px 0;margin:0;font-weight:400;font-size:16px;border-bottom:1px solid var(--rule);cursor:pointer}
 #l-list input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--strong)}
 #linkform{margin-top:18px}
@@ -248,12 +261,11 @@ dialog h2{font:400 30px/1.15 var(--num);letter-spacing:-.015em;margin-bottom:16p
 .sum{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
 main{grid-template-columns:minmax(310px,4fr) minmax(0,4fr) minmax(0,3.6fr);grid-template-areas:"add plan plan" "add cats trend" "add list list";grid-template-rows:auto auto 1fr;align-items:start;gap:20px}
 #add{grid-area:add}#plan{grid-area:plan}#catp{grid-area:cats;align-self:stretch}#trend{grid-area:trend;align-self:stretch}#list{grid-area:list}
-#maink{grid-template-columns:minmax(310px,4.6fr) minmax(0,7fr);grid-template-areas:"kp dp" "kp ip" "kp lp";grid-template-rows:auto auto 1fr}
-#cardp{grid-area:kp}#duep{grid-area:dp}#instp{grid-area:ip}#linkp{grid-area:lp}}
+#maink{grid-template-columns:minmax(310px,4.6fr) minmax(0,7fr);grid-template-areas:none;grid-template-rows:auto}}
 @media(min-width:760px) and (max-width:1000px){main{grid-template-columns:minmax(280px,2fr) minmax(0,3fr);grid-template-areas:"add plan" "add cats" "add trend" "add list";grid-template-rows:auto auto auto 1fr}#maink{grid-template-columns:minmax(290px,1fr) minmax(0,1.2fr)}}
 @media(min-width:560px) and (max-width:759px){#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}#cards .kart:only-child{grid-column:1/3}}
 @media(min-width:1001px){.cols button{grid-template-rows:auto 250px auto}.two{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
-@media(max-width:480px){.lhead input{flex:1 1 100%}.day{grid-template-columns:50px minmax(0,1fr)}.day .num{font-size:32px}.day .wd{font-size:13px}.top .t{display:none}.panel{border-radius:20px}.face{max-width:none}.kh{max-width:none}
+@media(max-width:480px){.lhead input{flex:1 1 100%}.day{grid-template-columns:50px minmax(0,1fr)}.day .num{font-size:32px}.day .wd{font-size:13px}.top .t{display:none}.panel{border-radius:20px}.face{max-width:none}.kh,.lim{max-width:none}
 dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:24px 24px 0 0;padding:24px 18px max(22px,env(safe-area-inset-bottom));max-height:92dvh}}
 @media(prefers-reduced-motion:no-preference){
 main,#bandh,#bandk{animation:in .32s cubic-bezier(.2,.7,.2,1)}
@@ -309,9 +321,10 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.7,.2,1)}
     <h2 id="planh" style="margin-bottom:14px">Günlük limit</h2>
     <div class="two">
       <form id="planform" novalidate autocomplete="off">
-        <div><label for="p-cash" id="p-cashl">Elindeki para (₺)</label><input id="p-cash" inputmode="decimal" maxlength="16" placeholder="Şu an harcayabileceğin tutar" aria-describedby="p-hint">
-          <p class="hint" id="p-hint">Bundan sonra eklediğin harcamalar bu paradan kendiliğinden düşülür.</p>
+        <div id="p-cashbox"><label for="p-cash" id="p-cashl">Elindeki para (₺)</label><input id="p-cash" inputmode="decimal" maxlength="16" placeholder="Şu an harcayabileceğin tutar" aria-describedby="p-hint">
+          <p class="hint" id="p-hint">Bundan sonra eklediğin harcamalar bu paradan düşülür, ekstra para eklenir.</p>
           <button type="button" class="plain" id="p-fill" style="margin-top:8px" hidden></button></div>
+        <div id="p-accs" hidden><p class="lab">Hesaplarındaki para</p><p id="p-total" class="ptot"></p><p class="hint" id="p-each"></p><button type="button" class="plain" id="p-goacc" style="margin-top:8px">Bakiyeleri düzenle</button></div>
         <div><label for="p-until">Hangi güne kadar (o gün dahil)</label><input type="date" id="p-until"></div>
         <p class="err" id="planerr" role="alert"></p>
         <button class="main" id="p-save" disabled>Hesapla</button>
@@ -331,6 +344,23 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.7,.2,1)}
 </main>
 
 <main class="wrap" id="maink" hidden>
+  <div class="col">
+  <section class="panel" id="accp" aria-labelledby="acch">
+    <h2 id="acch">Nakit ve banka kartların</h2>
+    <p class="big" id="acctotal" hidden></p>
+    <ul class="rows" id="accs"></ul>
+    <p class="hint" id="acchint" hidden></p>
+    <div class="acts" id="accbtns" hidden><button type="button" class="plain" id="a-addcash">Nakit ekle</button><button type="button" class="plain" id="a-addbank">Banka kartı ekle</button><button type="button" class="plain" id="a-inc" hidden>Gelirleri düzenle</button></div>
+    <form id="accform" novalidate autocomplete="off" hidden>
+      <h2 id="accfh">Banka kartı ekle</h2>
+      <div id="a-namebox"><label for="a-name">Kartın adı</label><input id="a-name" maxlength="30" autocomplete="off" placeholder="Bankanın ya da kartın adı"></div>
+      <div><label for="a-amount" id="a-amountl">Kartta şu an olan para (₺)</label><input id="a-amount" inputmode="decimal" maxlength="16" autocomplete="off" placeholder="Örneğin 3.500" aria-describedby="a-hint"></div>
+      <div id="a-cashbox" hidden><label for="a-cash">Nakit elinde olan (₺)</label><input id="a-cash" inputmode="decimal" maxlength="16" autocomplete="off" aria-describedby="a-hint"></div>
+      <p class="hint" style="margin:0" id="a-hint"></p>
+      <p class="err" id="accerr" role="alert"></p>
+      <div class="acts"><button class="main" id="a-save">Kaydet</button><button type="button" class="plain" id="a-cancel">Vazgeç</button><button type="button" class="plain push" id="a-off">Kaldır</button></div>
+    </form>
+  </section>
   <section class="panel" id="cardp" aria-labelledby="cardh">
     <h2 id="cardh" style="margin-bottom:14px">Kredi kartların</h2>
     <ul id="cards"></ul>
@@ -342,11 +372,13 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.7,.2,1)}
         <div><label for="k-cut">Kesim günü</label><input id="k-cut" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="1-31" aria-describedby="k-hint"></div>
         <div><label for="k-due">Son ödeme günü</label><input id="k-due" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="1-31" aria-describedby="k-hint"></div>
       </div>
+      <div><label for="k-limit">Kart limiti (₺) <span class="soft">(isteğe bağlı)</span></label><input id="k-limit" inputmode="decimal" maxlength="16" autocomplete="off" placeholder="Örneğin 50.000"></div>
       <p class="hint" style="margin:0" id="k-hint" aria-live="polite"></p>
       <p class="err" id="carderr" role="alert"></p>
       <div class="acts"><button class="main" id="k-save" disabled>Kartı kaydet</button><button type="button" class="plain" id="k-cancel">Vazgeç</button><button type="button" class="plain push" id="k-off">Kartı kaldır</button></div>
     </form>
   </section>
+  </div><div class="col">
   <section class="panel" id="duep" aria-labelledby="dueh"><h2 id="dueh">Sıradaki ödemeler</h2><ul class="rows" id="dues"></ul><button type="button" class="plain" id="duemore" style="margin-top:10px" hidden></button><div id="paidbox" hidden><h2 style="font-size:17px;margin-top:26px">Son ödenenler</h2><ul class="rows" id="paids"></ul></div></section>
   <section class="panel" id="instp" aria-labelledby="insth" hidden><h2 id="insth">Süren taksitler</h2><ul class="rows" id="insts"></ul></section>
   <section class="panel" id="linkp" aria-labelledby="linkh" hidden>
@@ -359,6 +391,7 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.7,.2,1)}
       <button class="main" id="l-save" disabled>Karta bağla</button>
     </form>
   </section>
+  </div>
 </main>
 
 <section id="own" aria-labelledby="ownh"><div class="wrap"><div class="panel">
@@ -387,13 +420,23 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.7,.2,1)}
 
 <dialog id="setdlg" aria-labelledby="seth"><form id="setform" novalidate autocomplete="off">
   <h2 id="seth" style="margin:0">Kategoriler ve bütçe</h2>
-  <div><label for="s-budget">Aylık bütçe (₺)</label><input id="s-budget" inputmode="decimal" maxlength="16" placeholder="Boş bırakırsan bütçe gösterilmez"></div>
+  <div><label for="s-budget">Aylık bütçe (₺)</label><input id="s-budget" inputmode="decimal" maxlength="16" placeholder="Boş bırakırsan bütçe gösterilmez" aria-describedby="s-bh"><p class="hint" id="s-bh">Değişiklik bu aydan itibaren geçerli olur. Ay sonunda kalan para sonraki ayın bütçesine eklenir.</p></div>
+  <div id="s-carrybox" hidden><label for="s-carry" id="s-carryl"></label><input id="s-carry" inputmode="decimal" maxlength="16" aria-describedby="s-carryh"><p class="hint" id="s-carryh"></p></div>
   <div><p class="lab">Kategoriler</p><div id="s-cats"></div>
     <div class="addrow"><input id="s-new" maxlength="30" placeholder="Yeni kategori" aria-label="Yeni kategori adı"><button type="button" class="plain" id="s-add">Ekle</button></div>
     <p class="soft" style="margin-top:8px">Kaldırdığın kategori eski kayıtlarında görünmeye devam eder.</p></div>
   <p class="err" id="seterr" role="alert"></p>
   <div class="acts"><button class="main" id="s-save">Kaydet</button><button type="button" class="plain" data-close>Vazgeç</button></div>
 </form></dialog>
+<dialog id="extdlg" aria-labelledby="exth"><form id="extform" novalidate autocomplete="off">
+  <div><h2 id="exth" style="margin:0">Ekstra para ekle</h2><p class="hint">Geldiği ayın bütçesini bir defalık artırır, harcamadığın kısmı sonraki aya devreder. Düzenli gelirlerini buraya yazma.</p></div>
+  <div class="pair"><div><label for="x-amount">Tutar (₺)</label><input id="x-amount" inputmode="decimal" maxlength="16"></div><div><label for="x-date">Geldiği gün</label><input type="date" id="x-date"></div></div>
+  <div><label for="x-note">Not <span class="soft">(isteğe bağlı)</span></label><input id="x-note" maxlength="120" placeholder="Örneğin doğum günü hediyesi"></div>
+  <div id="x-accbox" hidden><label for="x-acc">Hangi hesaba geldi</label><select id="x-acc"></select></div>
+  <p class="hint" style="margin:0" id="x-when" aria-live="polite" hidden></p>
+  <p class="err" id="exterr" role="alert"></p>
+  <div class="acts"><button class="main" id="x-save">Ekle</button><button type="button" class="plain" data-close>Vazgeç</button><button type="button" class="plain push" id="x-del" hidden>Sil</button></div>
+</form><div id="extbox" hidden><h2 id="exts" style="font:700 16px/1.3 inherit;margin:26px 0 0"></h2><ul class="rows" id="extrows"></ul></div></dialog>
 <dialog id="incdlg" aria-labelledby="inch"><form id="incform" novalidate autocomplete="off">
   <div><h2 id="inch" style="margin:0">Düzenli gelirler</h2><p class="hint">Her ay aynı gün gelen paralar. Ay o kadar çekmiyorsa ayın son günü sayılır.</p></div>
   <div><div id="i-rows"></div><button type="button" class="plain" id="i-add">Gelir ekle</button></div>
@@ -402,6 +445,7 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.7,.2,1)}
 </form></dialog>
 <dialog id="paydlg" aria-labelledby="payh"><h2 id="payh" style="margin-bottom:6px"></h2><p class="soft" id="payinfo"></p><form id="payform" novalidate autocomplete="off">
   <div id="paydate"><label for="pay-day">Ödediğin gün</label><input type="date" id="pay-day"></div>
+  <div id="paybox" style="margin-top:14px" hidden><label for="pay-acc">Hangi hesaptan ödedin</label><select id="pay-acc"></select></div>
   <p class="err" id="payerr" role="alert"></p>
   <div class="acts"><button class="main" id="pay-save">Ödendi</button><button type="button" class="plain" data-close>Kapat</button><button type="button" class="plain push" id="pay-undo">Ödenmedi yap</button></div>
 </form><ul class="rows" id="payrows"></ul></dialog>

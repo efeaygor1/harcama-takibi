@@ -57,21 +57,24 @@ const db={doc:belge,collection:c=>({doc:id=>belge(c+'/'+(id||yeniKimlik())),get:
 /* ---------- yedek ---------- */
 const hepsi=()=>islem('readonly',s=>{const k=s.getAllKeys(),v=s.getAll();return()=>k.result.map((a,i)=>[a.join('/'),v.result[i]])});
 const say=l=>({harcama:l.filter(([p])=>p.includes('/items/')).length,kart:(l.find(([p])=>p==='settings/cards')?.[1]?.list||[]).filter(c=>!c.archived).length});
-async function yedekle(){const l=await hepsi();return {uygulama:AD,surum:1,tarih:new Date().toISOString(),kayitlar:Object.fromEntries(l)}}
+async function yedekle(){const l=await hepsi();return {uygulama:AD,surum:2,tarih:new Date().toISOString(),kayitlar:Object.fromEntries(l)}}
 /* Dosyadan gelen her kayıt, uygulamanın kendi yazdığı kalıba uymalı; tek bir uymayan kayıt bile yüklemeyi durdurur. */
 const gun=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&!isNaN(new Date(s)),ay=s=>typeof s==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(s),tam=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b,yazi=(s,n)=>typeof s==='string'&&s.length<=n,kim=s=>typeof s==='string'&&/^[\w-]{1,64}$/.test(s);
 const TUTAR=[0,1e11],KALIP=[
-  [/^settings\/main$/,v=>Array.isArray(v.categories)&&v.categories.length>0&&v.categories.every(c=>kim(c?.id)&&yazi(c.name,60))&&(v.budget==null||tam(v.budget,...TUTAR))],
-  [/^settings\/incomes$/,v=>Array.isArray(v.list)&&v.list.every(i=>kim(i?.id)&&tam(i.day,1,31)&&tam(i.amount,...TUTAR)&&(i.name==null||yazi(i.name,60))&&(!i.next||ay(i.next.from)&&tam(i.next.amount,...TUTAR)))],
+  [/^settings\/main$/,v=>Array.isArray(v.categories)&&v.categories.length>0&&v.categories.every(c=>kim(c?.id)&&yazi(c.name,60))&&(v.budget==null||tam(v.budget,...TUTAR))&&(v.budgets==null||Array.isArray(v.budgets)&&v.budgets.every(b=>ay(b?.from)&&tam(b.amount,...TUTAR)))&&(v.carry==null||typeof v.carry==='object'&&Object.entries(v.carry).every(([m,k])=>ay(m)&&tam(k,...TUTAR)))],
+  [/^settings\/incomes$/,v=>Array.isArray(v.list)&&v.list.every(i=>kim(i?.id)&&tam(i.day,1,31)&&tam(i.amount,...TUTAR)&&(i.name==null||yazi(i.name,60))&&(i.acc==null||kim(i.acc))&&(!i.next||ay(i.next.from)&&tam(i.next.amount,...TUTAR)))],
   [/^settings\/plan$/,v=>tam(v.cash,...TUTAR)&&yazi(v.cashAt,40)&&gun(v.cashDay)&&gun(v.until)],
-  [/^settings\/cards$/,v=>Array.isArray(v.list)&&v.list.every(c=>kim(c?.id)&&yazi(c.name,60)&&(c.cut==null||tam(c.cut,1,31))&&(c.due==null||tam(c.due,1,31))&&(c.cut||c.due))],
+  [/^settings\/cards$/,v=>Array.isArray(v.list)&&v.list.every(c=>kim(c?.id)&&yazi(c.name,60)&&(c.cut==null||tam(c.cut,1,31))&&(c.due==null||tam(c.due,1,31))&&(c.limit==null||tam(c.limit,1,1e11))&&(c.cut||c.due))],
   [/^months\/\d{4}-(0[1-9]|1[0-2])$/,(v,p)=>v.month===p.slice(7)&&(v.later==null||v.later===''||ay(v.later))],
-  [/^months\/\d{4}-(0[1-9]|1[0-2])\/items\/[\w-]{1,64}$/,(v,p)=>tam(v.amount,...TUTAR)&&gun(v.date)&&v.date.slice(0,7)===p.slice(7,14)&&kim(v.category)&&(v.note==null||yazi(v.note,200))&&(v.createdAt==null||yazi(v.createdAt,40))&&(v.card==null||kim(v.card))&&(v.inst==null||tam(v.inst,1,36))],
-  [/^payments\/[\w-]{1,64}$/,v=>kim(v.card)&&ay(v.stmt)&&gun(v.paid)&&yazi(v.at??'',40)&&Array.isArray(v.parts)&&v.parts.every(k=>/^[\w-]{1,64}#\d{1,2}$/.test(k))]];
+  [/^months\/\d{4}-(0[1-9]|1[0-2])\/items\/[\w-]{1,64}$/,(v,p)=>tam(v.amount,...TUTAR)&&gun(v.date)&&v.date.slice(0,7)===p.slice(7,14)&&kim(v.category)&&(v.note==null||yazi(v.note,200))&&(v.createdAt==null||yazi(v.createdAt,40))&&(v.card==null||kim(v.card))&&(v.acc==null||kim(v.acc))&&(v.inst==null||tam(v.inst,1,36))],
+  [/^extras\/[\w-]{1,64}$/,v=>gun(v.date)&&tam(v.amount,1,1e11)&&(v.note==null||yazi(v.note,200))&&(v.createdAt==null||yazi(v.createdAt,40))&&(v.acc==null||kim(v.acc))],
+  [/^accounts\/[\w-]{1,64}$/,v=>(v.type==='cash'||v.type==='bank')&&yazi(v.name,60)&&tam(v.amount,-1e13,1e13)&&gun(v.day)&&yazi(v.at,40)&&yazi(v.createdAt,40)&&(v.archived==null||gun(v.archived))&&(v.inc==null||gun(v.inc))],
+  [/^payments\/[\w-]{1,64}$/,v=>kim(v.card)&&ay(v.stmt)&&gun(v.paid)&&(v.acc==null||kim(v.acc))&&yazi(v.at??'',40)&&Array.isArray(v.parts)&&v.parts.every(k=>/^[\w-]{1,64}#\d{1,2}$/.test(k))]];
 function coz(metin){
   let y;try{y=JSON.parse(metin)}catch{throw {code:'bozuk'}}
   if(y?.uygulama!==AD||!y.kayitlar||typeof y.kayitlar!=='object')throw {code:'yabanci'};
-  if(!(y.surum<=1))throw {code:'yeni'};
+  /* 2: kart limiti, ekstra para, devir ve hesaplar geldi. 1 numaralı yedekler aynen açılır */
+  if(!(y.surum<=2))throw {code:'yeni'};
   const l=Object.entries(y.kayitlar);
   for(const [p,v] of l){const k=KALIP.find(([r])=>r.test(p));if(!k||!v||typeof v!=='object'||!k[1](v,p))throw {code:'bozuk'}}
   const aylar=new Set(l.map(([p])=>p));

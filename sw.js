@@ -1,5 +1,5 @@
 /* İnternetsiz açılma. V ve DOSYALAR araclar/surum.js ile yazılır, elle değiştirme. */
-const V='f26a779006';
+const V='4d31981e9b';
 const DOSYALAR=["index.html","kayit.js","manifest.webmanifest","simge/apple-180.png","simge/maske-512.png","simge/simge-192.png","simge/simge-512.png","simge/simge.svg","telefon.js","uygulama.js","yazi/lira.woff2","yazi/manrope-latin-ext.woff2","yazi/manrope-latin.woff2","yazi/newsreader-latin-ext.woff2","yazi/newsreader-latin.woff2"];
 const ON='harcama-takibi-',AD=ON+V;
 /* ?v: sunucunun ve tarayıcının eski kopyası yerine bu sürümün dosyaları gelsin */

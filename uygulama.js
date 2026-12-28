@@ -401,13 +401,16 @@ function drawPays(){
   const act=cards.filter(c=>!c.archived),A=actAccs(),on=payWant??payVal();
   const chip=(id,v,t,c)=>`<label><input type="radio" name="pay" id="pay-${esc(id)}" value="${esc(v)}"${c?' checked':''}><span>${esc(t)}</span></label>`;
   const html=A.map((a,i)=>chip('a-'+a.id,'@'+a.id,accName(a.id),!i)).join('')+(A.some(a=>a.type==='cash')?'':chip('cash','',A.length?'Nakit':'Nakit ya da banka kartı',!A.length))+act.map(c=>`<label><input type="radio" name="pay" id="pay-${esc(c.id)}" value="${esc(c.id)}"><span>${esc(c.name)}</span></label>`).join('')+(accSeen&&!A.length?'<button type="button" class="plain" id="goaccs">Banka kartı tanımla</button>':'')+(cardsSeen&&!act.length?'<button type="button" class="plain" id="gocards">Kredi kartı ekle</button>':'');
-  if($('pays').dataset.h!==html){$('pays').dataset.h=html;$('pays').innerHTML=html;for(const r of document.querySelectorAll('[name=pay]'))if(r.value===on){r.checked=true;payWant=null}}
+  /* hesaplar açılınca ilk hesap seçili gelsin, önceden seçili duran hesapsız seçenek değil */
+  if($('pays').dataset.h!==html){const fresh=A.length&&!on&&!/"@/.test($('pays').dataset.h||'');$('pays').dataset.h=html;$('pays').innerHTML=html;for(const r of document.querySelectorAll('[name=pay]'))if(r.value===on&&!fresh){r.checked=true;payWant=null}}
   showWhen();
 }
 /* seçilen değer: '' hesapsız, '@hesap' ya da kredi kartının kimliği */
 const payOf=v=>v[0]==='@'?{card:'',acc:v.slice(1)}:{card:v,acc:''};
 function accText(x){
-  const a=!x.card&&accs.find(a=>a.id===x.acc&&!a.archived),n=a&&accName(a.id),today=dayAgo(0);if(!a||!validDate(x.date))return '';
+  const a=!x.card&&accs.find(a=>a.id===x.acc&&!a.archived),n=a&&accName(a.id),today=dayAgo(0);
+  if(!x.card&&!x.acc&&accMode()&&!x.id)return 'Nakit bakiyeni yazmadın, hesaplarındaki para değişmez.';
+  if(!a||!validDate(x.date))return '';
   if(x.inst>1)return ' Taksitler günü gelince '+n+' bakiyesinden düşer.';
   if(x.date>today)return n+' bakiyesinden '+dm(x.date)+' günü düşer.';
   if(!inBal(a,x.date,x.createdAt||'9',today))return n+' bakiyesini '+dm(a.day)+' günü yazdın. Bu harcama o tutarın içinde sayılır, bakiye değişmez.';
